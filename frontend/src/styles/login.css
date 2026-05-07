@@ -1,0 +1,173 @@
+/* Full screen background */
+.login-container{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* animated background image */
+.bg-image{
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: url("https://plus.unsplash.com/premium_photo-1733259831683-ff0e800097e2?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") no-repeat center/cover;
+    animation: zoomMove 15s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+.bg-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(2,6,23,0.75);
+    z-index: 1;
+}
+
+@keyframes zoomMove {
+    0%{transform: scale(1) translate(0,0);}
+    100%{transform:scale(1.2) translate(-30px, -20px);}
+}
+
+/* Glass Card */
+.login-card {
+    position: relative;
+    z-index: 2;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 40px;
+    width: 400px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    text-align: center;
+    animation: fadeUp 0.8s ease;
+}
+
+/* Card animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+.login-card h2{
+    margin-bottom: 10px;
+    color: white;
+}
+
+/*Subtitle*/
+.subtitle{
+    font-size: 14px;
+    color: #cbd5f5;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.input-field{ 
+    width: 100%;
+    height: 45px;
+    padding: 0 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    outline: none;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    transition: all 0.3s ease;
+    display: block;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* input focus */
+.input-field:focus{ 
+    border-color: #7c3aed;
+    box-shadow: 0 0 10px rgba(124,58,237, 0.7);
+}
+.password-wrapper{
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+.material-icons{
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+.eye-btn{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #cbd5f5;
+    user-select: none;
+    transition: 0.2s;
+}
+.eye-btn:hover{
+    color: white;
+}
+/*Button*/
+.login-btn{
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* button hover */
+.login-btn:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(124,58,237,0.8);
+}
+
+.login-btn:active {
+    transform: scale(0.96);
+}
+
+/*Signup text */
+.signup-text {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+.signup-link{
+    color: #06b6d4;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.signup-link:hover{
+    text-decoration: underline;
+}
+
